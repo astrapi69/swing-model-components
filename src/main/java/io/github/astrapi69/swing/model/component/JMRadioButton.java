@@ -31,7 +31,6 @@ import javax.swing.JRadioButton;
 import io.github.astrapi69.model.BaseModel;
 import io.github.astrapi69.model.api.IModel;
 import lombok.AccessLevel;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
@@ -41,7 +40,6 @@ import lombok.experimental.FieldDefaults;
  * binding a group of radio buttons to a single typed value see {@link JMRadioButtonGroup}.
  */
 @Getter
-@EqualsAndHashCode(callSuper = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class JMRadioButton extends JRadioButton
 {

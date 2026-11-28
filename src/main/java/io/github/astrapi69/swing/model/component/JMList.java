@@ -33,7 +33,6 @@ import javax.swing.ListModel;
 import io.github.astrapi69.model.BaseModel;
 import io.github.astrapi69.model.api.IModel;
 import lombok.AccessLevel;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
@@ -46,7 +45,6 @@ import lombok.experimental.FieldDefaults;
  *            the type of the elements in the list
  */
 @Getter
-@EqualsAndHashCode(callSuper = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class JMList<T> extends JList<T>
 {
