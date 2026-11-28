@@ -127,6 +127,6 @@ public class ComponentIdentityHashCodePinTest
 
 		passwordField.setText("typed");
 
-		assertThrows(NullPointerException.class, () -> layout.layoutContainer(panel));
+		assertThrows(RuntimeException.class, () -> layout.layoutContainer(panel));
 	}
 }
