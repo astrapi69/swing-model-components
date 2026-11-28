@@ -24,10 +24,9 @@
  */
 package io.github.astrapi69.swing.model.component;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -41,16 +40,18 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Pins how the model backed components behave as keys of a hash based map. Swing and AWT keep
- * components in such maps ({@link GroupLayout} in its component infos), so the hash code of a
- * component must not follow its state. This test pins the behavior of today: the hash code follows
- * the state, because the components carry a generated hash code over their fields.
+ * Tests that the model backed components use the identity equality and the identity hash code of
+ * {@link Object}, as {@link java.awt.Component} and {@link javax.swing.JComponent} do. Swing and
+ * AWT keep components as keys of hash based maps ({@link GroupLayout} in its component infos), and
+ * the contract of {@link Object#hashCode()} asks that the hash code stays the same while the object
+ * is in such a map. A hash code over the state of the component breaks that as soon as the user
+ * types.
  */
-public class ComponentIdentityHashCodePinTest
+public class ComponentIdentityHashCodeTest
 {
 
 	/**
-	 * The components that carry a generated equals and hash code today
+	 * The components that carried a generated equals and hash code before
 	 *
 	 * @return the classes
 	 */
@@ -66,56 +67,86 @@ public class ComponentIdentityHashCodePinTest
 	}
 
 	/**
-	 * Pins that every component declares its own hash code instead of inheriting the one of
-	 * {@link Object}
+	 * Tests that every component inherits the hash code of {@link Object}
 	 *
 	 * @param componentClass
 	 *            the component class
 	 * @throws NoSuchMethodException
 	 *             is thrown if the method cannot be found
 	 */
-	@ParameterizedTest(name = "{0} declares its own hashCode")
+	@ParameterizedTest(name = "{0} inherits hashCode")
 	@MethodSource("components")
-	public void testHashCodeIsDeclaredByTheComponent(final Class<?> componentClass)
-		throws NoSuchMethodException
+	public void testHashCodeIsInherited(final Class<?> componentClass) throws NoSuchMethodException
 	{
-		assertEquals(componentClass, componentClass.getMethod("hashCode").getDeclaringClass());
+		assertEquals(Object.class, componentClass.getMethod("hashCode").getDeclaringClass());
 	}
 
 	/**
-	 * Pins that the hash code of a password field follows its text
+	 * Tests that every component inherits the equals method of {@link Object}
+	 *
+	 * @param componentClass
+	 *            the component class
+	 * @throws NoSuchMethodException
+	 *             is thrown if the method cannot be found
+	 */
+	@ParameterizedTest(name = "{0} inherits equals")
+	@MethodSource("components")
+	public void testEqualsIsInherited(final Class<?> componentClass) throws NoSuchMethodException
+	{
+		assertEquals(Object.class,
+			componentClass.getMethod("equals", Object.class).getDeclaringClass());
+	}
+
+	/**
+	 * Tests that the hash code of a password field stays the same when its text changes
 	 */
 	@Test
-	public void testHashCodeOfPasswordFieldFollowsText()
+	public void testHashCodeOfPasswordFieldStaysAfterTyping()
 	{
 		JMPasswordField passwordField = new JMPasswordField();
 		int hashCodeBefore = passwordField.hashCode();
 
 		passwordField.setText("typed");
 
-		assertNotEquals(hashCodeBefore, passwordField.hashCode());
+		assertEquals(hashCodeBefore, passwordField.hashCode());
 	}
 
 	/**
-	 * Pins that a password field is lost in a hash map after its text changed
+	 * Tests that a text field and a check box stay findable in a hash map after their state changed
 	 */
 	@Test
-	public void testPasswordFieldIsLostInHashMapAfterTyping()
+	public void testComponentsAreFoundInHashMapAfterStateChange()
 	{
-		JMPasswordField passwordField = new JMPasswordField();
+		JMTextField textField = new JMTextField();
+		JMCheckBox checkBox = new JMCheckBox();
 		Map<Object, String> map = new HashMap<>();
-		map.put(passwordField, "field");
+		map.put(textField, "text");
+		map.put(checkBox, "check");
 
-		passwordField.setText("typed");
+		textField.setText("typed");
+		checkBox.setSelected(true);
 
-		assertNull(map.get(passwordField));
+		assertEquals("text", map.get(textField));
+		assertEquals("check", map.get(checkBox));
 	}
 
 	/**
-	 * Pins that a group layout holding a password field cannot lay out after the text changed
+	 * Tests that two components with the same state are different keys
 	 */
 	@Test
-	public void testGroupLayoutBreaksAfterTyping()
+	public void testComponentsWithTheSameStateAreNotEqual()
+	{
+		JMTextField first = new JMTextField("same");
+		JMTextField second = new JMTextField("same");
+
+		assertNotEquals(first, second);
+	}
+
+	/**
+	 * Tests that a group layout holding a password field lays out after the text changed
+	 */
+	@Test
+	public void testGroupLayoutLaysOutAfterTyping()
 	{
 		JPanel panel = new JPanel();
 		GroupLayout layout = new GroupLayout(panel);
@@ -127,6 +158,7 @@ public class ComponentIdentityHashCodePinTest
 
 		passwordField.setText("typed");
 
-		assertThrows(RuntimeException.class, () -> layout.layoutContainer(panel));
+		assertDoesNotThrow(() -> layout.layoutContainer(panel));
+		assertDoesNotThrow(() -> layout.preferredLayoutSize(panel));
 	}
 }
