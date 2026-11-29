@@ -12,5 +12,30 @@
  * An entry without a reason or an issue fails the build. Remove the entry when the next major
  * version is released.
  */
+def lombokCanEqualRemovedBy28 = 'Lombok generated this protected method with @EqualsAndHashCode, which #28 removed for identity equality; it served only that value equality, has no Javadoc, and no family consumer calls it (3 consumers on the relevance list, 1264 Java files, 0 references); the maintainer kept 1.4 a minor on 2026-11-29'
+
 ext.apiCompatibilityExclusions = [
+    [element: 'io.github.astrapi69.swing.model.component.JMBigDecimalTextField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMBigIntegerTextField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMCheckBox#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMColorButton#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMComboBox#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMDateSpinner#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMDoubleTextField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMFileField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMFloatTextField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMFormattedTextField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMGenericTextField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMIntegerTextField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMLabel#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMList#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMLongTextField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMPasswordField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMProgressBar#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMRadioButton#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMSlider#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMStringTextField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMTextArea#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMTextField#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
+    [element: 'io.github.astrapi69.swing.model.component.JMToggleButton#canEqual(java.lang.Object)', reason: lombokCanEqualRemovedBy28, issue: 'astrapi69/swing-model-components#28'],
 ]
