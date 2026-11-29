@@ -1,12 +1,50 @@
 ## Change log
 ----------------------
 
-Version 1.4-SNAPSHOT
+Version 1.4
 -------------
+
+The model backed components keep the identity of `Object` for `equals` and `hashCode`, so Swing's layouts no longer
+lose them after the user types; swing-base-components moves to 5.3.
+
+NOTE:
+
+- 1.3 was tagged (RELEASE-1.3, 2026-08-24) but never appeared on Maven Central and has no GitHub release: Central
+  serves 1, 1.1 and 1.2. 1.4 is the first release after 1.2 that a consumer can resolve, and it holds what the 1.3
+  entry below describes as well.
 
 ADDED:
 
 - new method getSelectedObject in class JMComboBox, from develop, where it was since 2024 and never released
+
+CHANGED:
+
+- the runtime dependency swing-base-components is 5.3 instead of 5.1 (5.2.1 in #23, 5.3 in #31): its base frames,
+  windows, dialogs and panels keep the identity `equals` and `hashCode` of `Object`, its option dialog opens over its
+  parent, and it brings jobj-core 10.0 and silly-collection 30.0 to the runtime class path
+- test dependency silly-collection raised to 30.0 (#24); tests only
+- the build compares the public API with the last release on Maven Central, 1.2, by japicmp
+  (`gradle/api-compatibility.gradle`): a minor or patch release fails on a binary or source incompatible change unless
+  `gradle/api-compatibility-exclusions.gradle` documents it with its reason and issue (#30)
+- a pre-commit hook refuses a commit whose files Spotless would format, as in the other repositories of the family:
+  `.githooks/pre-commit` runs `scripts/check-formatting.sh`, active after `git config core.hooksPath .githooks`;
+  `.sdkmanrc` names the JDK the build runs on, Temurin 25.0.5+8 (#1)
+- the two UI tests with an AssertJ-Swing `FrameFixture` release its screen lock in `@AfterEach`, so one failing UI
+  test no longer hangs the suite (#2); tests only
+
+REMOVED:
+
+- the protected `canEqual(Object)` that Lombok generated for the 23 `JM*` components is gone with their value equality
+  (#28). Removing it is binary incompatible for a class that calls it; no consumer of the family does (the three
+  consumers on the family's list, 1264 Java files, 0 references), so this stays a minor, with the 23 removals
+  documented as accepted in `gradle/api-compatibility-exclusions.gradle`
+
+FIXED:
+
+- the model backed components (`JMPasswordField`, `JMTextField`, `JMCheckBox` and the other `JM*` classes, 23 in all)
+  keep the identity `equals` and `hashCode` of `Object`: their hash code no longer follows their state, so `GroupLayout`
+  and the other hash-based structures of Swing no longer lose them after the user types (#29); found in an application
+  whose sign-in dialog's layout threw on it
 
 Version 1.3
 -------------
