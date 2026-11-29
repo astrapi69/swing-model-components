@@ -135,8 +135,8 @@ A release is cut from `develop`:
    version of Java 25, no pre-release version on the runtime class path, and a consumer built against this version.
 3. The tag `RELEASE-<projectVersion>` names that commit. Its push runs `publish.yml`, which uploads the signed
    artifacts to the Central Portal, where the release is approved.
-4. Once Maven Central serves the release, `master` moves onto the tag:
-   `git push origin RELEASE-<projectVersion>^{}:master`.
+4. Once Maven Central serves the release, `main`, the release branch of this repository, moves onto the tag:
+   `git push origin RELEASE-<projectVersion>^{}:refs/heads/main`, a fast-forward (never a force push).
 5. `develop` opens the next cycle: `projectVersion` gets the next version with `-SNAPSHOT`, and `apiBaselineVersion`
    the version just released.
 
