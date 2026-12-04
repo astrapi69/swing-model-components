@@ -5,16 +5,16 @@
 [![Java CI with Gradle](https://github.com/astrapi69/swing-model-components/actions/workflows/gradle.yml/badge.svg)](https://github.com/astrapi69/swing-model-components/actions/workflows/gradle.yml)
 [![Coverage Status](https://codecov.io/gh/astrapi69/swing-model-components/branch/develop/graph/badge.svg)](https://codecov.io/gh/astrapi69/swing-model-components)
 [![Open Issues](https://img.shields.io/github/issues/astrapi69/swing-model-components.svg?style=flat)](https://github.com/astrapi69/swing-model-components/issues)
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.astrapi69/swing-model-components.svg)](https://central.sonatype.com/artifact/io.github.astrapi69/swing-model-components)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.astrapi69/swing-model-components)](https://central.sonatype.com/artifact/io.github.astrapi69/swing-model-components)
 [![Javadocs](http://www.javadoc.io/badge/io.github.astrapi69/swing-model-components.svg)](http://www.javadoc.io/doc/io.github.astrapi69/swing-model-components)
 [![MIT License](http://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat)](http://opensource.org/licenses/MIT)
 [![Donate](https://img.shields.io/badge/donate-❤-ff2244.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GVBTWLRAZ7HB8)
 [![Hits Of Code](https://hitsofcode.com/github/astrapi69/swing-model-components?branch=develop)](https://hitsofcode.com/github/astrapi69/swing-model-components/view?branch=develop)
-[![Lines Of Code](https://tokei.rs/b1/github/astrapi69/swing-model-components)](https://github.com/astrapi69/swing-model-components)
 
 </div>
 
-Legacy swing components with a model from module model-data
+This repository contains a set of custom Swing components that extend the basic functionality provided by the standard
+Swing components. Additionally, there is a feature to save a `Model` object, which can be integrated into your application.
 
 > Please support this project by simply putting a Github <a class="github-button" href="https://github.com/astrapi69/swing-model-components" data-icon="octicon-star" aria-label="Star astrapi69/swing-model-components on GitHub">
 > Star ⭐</a>
@@ -23,6 +23,24 @@ Legacy swing components with a model from module model-data
 >
 > If you love this project
 > [![Donation](https://img.shields.io/badge/donate-❤-ff2244.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GVBTWLRAZ7HB8)
+
+## Components Overview
+
+Below is a brief description of each custom component provided:
+
+- **JMBigDecimalTextField**: A text field component specifically for handling `BigDecimal` input.
+- **JMBigIntegerTextField**: A text field component for handling `BigInteger` input.
+- **JMCheckBox**: A custom checkbox component.
+- **JMComboBox**: A combo box component with extended features.
+- **JMFormattedTextField**: A text field with formatted input.
+- **JMGenericTextField**: A generic text field that can be customized.
+- **JMIntegerTextField**: A text field specifically for integer input.
+- **JMLabel**: A custom label component.
+- **JMPasswordField**: A text field for entering passwords.
+- **JMSpinner**: A spinner component for selecting numbers.
+- **JMStringTextField**: A text field for handling string input.
+- **JMTextArea**: A custom text area component.
+- **JMTextField**: A general-purpose text field.
 
 ## Note
 
@@ -34,7 +52,7 @@ The source code comes under the liberal MIT License, making swing-model-componen
 
 ## gradle dependency
 
-Replace the variable ${latestVersion} with the current latest version: [![Maven Central](https://img.shields.io/maven-central/v/io.github.astrapi69/swing-model-components.svg)](https://central.sonatype.com/artifact/io.github.astrapi69/swing-model-components)
+Replace the variable ${latestVersion} with the current latest version: [![Maven Central](https://img.shields.io/maven-central/v/io.github.astrapi69/swing-model-components)](https://central.sonatype.com/artifact/io.github.astrapi69/swing-model-components)
 
 You can first define the version in the ext section and add than the following gradle dependency to
 your project `build.gradle` if you want to import the core functionality of swing-model-components:
@@ -59,8 +77,7 @@ then add the dependency to the dependencies area
 
 ## Maven dependency
 
-Maven dependency is on the Sonatype Central Portal.
-Check out the [Central Portal listing](https://central.sonatype.com/artifact/io.github.astrapi69/swing-model-components) for latest releases.
+The library is on Maven Central. Check out [Maven Central](https://central.sonatype.com/artifact/io.github.astrapi69/swing-model-components) for the latest release.
 
 Add the following maven dependency to your project `pom.xml` if you want to import the core
 functionality of swing-model-components:
@@ -85,71 +102,13 @@ Then you can add the dependency to your dependencies:
             ...
         </dependencies>
 
-# Donations
+## Support this project
 
-This project is kept as an open source product and relies on contributions to remain being
-developed. If you like this library, please consider a donation
+If swing-model-components is useful to you, a star on [GitHub](https://github.com/astrapi69/swing-model-components) helps others find it.
+Sharing it or reporting a bug helps just as much.
 
-over paypal:
-<br>
-<br>
-<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=MJ7V43GU2H386" target="_blank">
-    <img src="https://www.paypalobjects.com/en_US/GB/i/btn/btn_donateCC_LG.gif"
-        alt="PayPal this"
-        title="PayPal – The safer, easier way to pay online!"
-        style="border: none" />
-</a>
-<br>
-<br>
-or over bitcoin(BTC) with this address:
-
-bc1ql2y99q7e8psndhcc3gferk03esw3qqf677rhjy
-
-<img src="https://github.com/astrapi69/jgeohash/blob/master/src/main/resources/img/bc1ql2y99q7e8psndhcc3gferk03esw3qqf677rhjy.png"
-alt="Donation Bitcoin Wallet" width="250"/>
-
-or over FIO with this address:
-
-FIO7tFMUVAA9cHiPPqKMfMXiSxHrbpiFyRYqTketNuM67aULuwjop
-
-<img src="https://github.com/astrapi69/jgeohash/blob/master/src/main/resources/img/FIO7tFMUVAA9cHiPPqKMfMXiSxHrbpiFyRYqTketNuM67aULuwjop.png"
-alt="Donation FIO Wallet" width="250"/>
-
-or over Ethereum(ETH) with:
-
-0xc057D159D3C8f3311E73568b334FF6fE82EB2b7D
-
-<img src="https://github.com/astrapi69/jgeohash/blob/master/src/main/resources/img/0xc057D159D3C8f3311E73568b334FF6fE82EB2b7D.png"
-alt="Donation Ethereum Wallet" width="250"/>
-
-or over Ethereum Classic(ETC) with:
-
-0xF708cA86D86C246B69c3F4BAe431eBbe0c2bfddD
-
-<img src="https://github.com/astrapi69/jgeohash/blob/master/src/main/resources/img/0xF708cA86D86C246B69c3F4BAe431eBbe0c2bfddD.png"
-alt="Donation Ethereum Classic Wallet" width="250"/>
-
-or over Dogecoin(DOGE) with:
-
-D5yi4Um8cpakd6yPRm2hGWuQ5nrVzhSSW1
-
-<img src="https://github.com/astrapi69/jgeohash/blob/master/src/main/resources/img/D5yi4Um8cpakd6yPRm2hGWuQ5nrVzhSSW1.png"
-alt="Donation Dogecoin Wallet" width="250"/>
-
-or over Monero(XMR) with:
-
-49bqeRQ7Bf49oJFVC72pqpe5hFbb62pfXDYPdLsadGGF81KZW2ZfrPZ8PbAVu5X2v1TYAspeczMya3cYQysNS4usRRPQHVw
-
-<img src="https://github.com/astrapi69/jgeohash/blob/master/src/main/resources/img/49bqeRQ7Bf49oJFVC72pqpe5hFbb62pfXDYPdLsadGGF81KZW2ZfrPZ8PbAVu5X2v1TYAspeczMya3cYQysNS4usRRPQHVw.png"
-alt="Donation Monero Wallet" width="250"/>
-
-or over flattr:
-
-<a href="https://flattr.com/submit/auto?fid=r7vp62&url=https%3A%2F%2Fgithub.com%2Fastrapi69%2Fswing-model-components" target="_blank">
-<img src="http://api.flattr.com/button/flattr-badge-large.png" alt="Flattr this" title="Flattr this" style="border: none" />
-</a>
-
-or over the donation buttons at the top.
+If you would like to contribute financially, the channels are on the repository's Sponsor button, which
+reads [.github/FUNDING.yml](.github/FUNDING.yml): GitHub Sponsors, Liberapay, Ko-fi and PayPal.
 
 ## Semantic Versioning
 
@@ -164,6 +123,22 @@ For detailed information on versioning you can visit the [wiki page](https://git
 ## What can i do to support this project
 
 You can donate or contribute solve issues or pull request. Every support are welcome.
+
+## Releasing
+
+A release is cut from `develop`:
+
+1. A release pull request against `develop` takes the collected changelog entries into `CHANGELOG.md`
+   (`docs: changelog for vX.Y`) and drops `-SNAPSHOT` from `projectVersion` in `gradle.properties`.
+2. On the merged commit, the release gate runs as a GitHub Actions workflow started by hand: the tests forced, the
+   build with the API comparison against the last release (`gradle/api-compatibility.gradle`), javadoc, the class file
+   version of Java 25, no pre-release version on the runtime class path, and a consumer built against this version.
+3. The tag `RELEASE-<projectVersion>` names that commit. Its push runs `publish.yml`, which uploads the signed
+   artifacts to the Central Portal, where the release is approved.
+4. Once Maven Central serves the release, `master` moves onto the tag:
+   `git push origin RELEASE-<projectVersion>^{}:master`.
+5. `develop` opens the next cycle: `projectVersion` gets the next version with `-SNAPSHOT`, and `apiBaselineVersion`
+   the version just released.
 
 ## Want to Help and improve it? ###
 
@@ -183,3 +158,12 @@ Do not hesitate to contact the swing-model-components developers with your quest
 ## Similar projects
 
 ## Credits
+
+## Git hooks
+
+The repository's git hooks live in `.githooks`: `commit-msg` where present, and `pre-commit`, which refuses a
+commit whose files Spotless would format. Activate them once per clone or worktree:
+
+```bash
+git config core.hooksPath .githooks
+```

@@ -30,7 +30,6 @@ import io.github.astrapi69.model.BaseModel;
 import io.github.astrapi69.model.api.IModel;
 import io.github.astrapi69.swing.model.label.LabelModel;
 import lombok.AccessLevel;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
@@ -39,7 +38,6 @@ import lombok.experimental.FieldDefaults;
  * The class {@link JMLabel} provides a label component with an associated model.
  */
 @Getter
-@EqualsAndHashCode(callSuper = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class JMLabel extends JLabel
 {

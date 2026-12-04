@@ -33,7 +33,6 @@ import io.github.astrapi69.swing.document.NumberValuesDocument;
 import io.github.astrapi69.swing.listener.document.DocumentListenerAdapter;
 import io.github.astrapi69.throwable.RuntimeExceptionDecorator;
 import lombok.AccessLevel;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
@@ -43,7 +42,6 @@ import lombok.experimental.FieldDefaults;
  * {@link BigInteger} values.
  */
 @Getter
-@EqualsAndHashCode(callSuper = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class JMBigIntegerTextField extends JMGenericTextField<BigInteger>
 {

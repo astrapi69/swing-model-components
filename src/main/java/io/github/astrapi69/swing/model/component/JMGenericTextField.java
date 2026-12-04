@@ -29,7 +29,6 @@ import javax.swing.JTextField;
 import io.github.astrapi69.model.BaseModel;
 import io.github.astrapi69.model.api.IModel;
 import lombok.AccessLevel;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
@@ -42,7 +41,6 @@ import lombok.experimental.FieldDefaults;
  *            the type of the model object
  */
 @Getter
-@EqualsAndHashCode(callSuper = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public abstract class JMGenericTextField<T> extends JTextField
 {

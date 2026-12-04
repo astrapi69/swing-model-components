@@ -28,12 +28,12 @@ import java.awt.event.ItemEvent;
 
 import javax.swing.ComboBoxModel;
 import javax.swing.JComboBox;
+import javax.swing.event.ListDataEvent;
 import javax.swing.plaf.ComboBoxUI;
 
 import io.github.astrapi69.model.BaseModel;
 import io.github.astrapi69.model.api.IModel;
 import lombok.AccessLevel;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
@@ -47,7 +47,6 @@ import lombok.experimental.FieldDefaults;
  *            the type of the combo box model
  */
 @Getter
-@EqualsAndHashCode(callSuper = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class JMComboBox<T, CMB extends ComboBoxModel<T>> extends JComboBox<T>
 {
@@ -184,4 +183,31 @@ public class JMComboBox<T, CMB extends ComboBoxModel<T>> extends JComboBox<T>
 		getModel().setSelectedItem(this.propertyModel.getObject());
 		return this;
 	}
+
+	/**
+	 * Gets the current selected object
+	 *
+	 * @return the current selected Object
+	 * @see #setSelectedItem
+	 */
+	public T getSelectedObject()
+	{
+		return getPropertyModel().getObject();
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public void contentsChanged(ListDataEvent e)
+	{
+		super.contentsChanged(e);
+		T selectedItem = (T)dataModel.getSelectedItem();
+		if (selectedItem != null && this.propertyModel != null
+			&& !selectedItem.equals(this.propertyModel.getObject()))
+		{
+			this.propertyModel.setObject(selectedItem);
+		}
+	}
+
 }
