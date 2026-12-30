@@ -16,6 +16,7 @@ CHANGED:
   API comparison runs on japicmp 1.1.0
 - update of dependency swing-base-components to version 5.3.1
 - update of test dependency miglayout-swing to version 11.5.3
+- the javadoc jar holds no web fonts any more, which made it about 4 MB larger; the pages use the fonts of the system
 
 Version 1.4
 -------------
