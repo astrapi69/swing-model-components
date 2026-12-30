@@ -9,6 +9,14 @@ FIXED:
 - an application on the module path starts without Lombok: the module descriptor required it at run time, although it
   is needed at compile time only and no POM names it
 
+CHANGED:
+
+- update of gradle to new version 9.9.4
+- update of gradle plugins: own-display and test-results-complete to version 1.1, version-catalog-update to 1.1.3; the
+  API comparison runs on japicmp 1.1.0
+- update of dependency swing-base-components to version 5.3.1
+- update of test dependency miglayout-swing to version 11.5.3
+
 Version 1.4
 -------------
 
