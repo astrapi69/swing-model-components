@@ -22,7 +22,7 @@ module swing.model.components.main
 {
 	requires java.desktop;
 	requires model.data;
-	requires lombok;
+	requires static lombok;
 	requires io.github.astrapisixtynine.menu.action;
 	requires io.github.astrapisixtynine.throwable;
 	requires io.github.astrapisixtynine.swing.base.components;
